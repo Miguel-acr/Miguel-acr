@@ -1,19 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="48" viewBox="0 0 1120 48" role="img" aria-labelledby="title"><title id="title">Circuit divider</title><defs>
-<radialGradient id="surface" cx="75%" cy="0%" r="110%"><stop stop-color="#172554"/><stop offset=".65" stop-color="#0F172A"/><stop offset="1" stop-color="#020617"/></radialGradient>
-<linearGradient id="signal"><stop stop-color="#7DD3FC"/><stop offset=".5" stop-color="#C4B5FD"/><stop offset=".8" stop-color="#F97316"/><stop offset="1" stop-color="#A3E635"/></linearGradient>
-<pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#7DD3FC" stroke-opacity=".055"/><circle cx="0" cy="0" r="1.1" fill="#7DD3FC" opacity=".12"/></pattern>
-<filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="50" viewBox="0 0 1120 50" role="img" aria-labelledby="title"><title id="title">Separador animado</title><defs>
+<radialGradient id="bg" cx="67%" cy="43%" r="78%"><stop stop-color="#20154B"/><stop offset=".58" stop-color="#10132A"/><stop offset="1" stop-color="#04040E"/></radialGradient>
+<radialGradient id="aura"><stop stop-color="#8B5CF6" stop-opacity=".28"/><stop offset=".5" stop-color="#6366F1" stop-opacity=".12"/><stop offset="1" stop-color="#04040E" stop-opacity="0"/></radialGradient>
+<linearGradient id="edge"><stop stop-color="#7DD3FC" stop-opacity=".75"/><stop offset=".5" stop-color="#A78BFA" stop-opacity=".35"/><stop offset="1" stop-color="#5B21B6" stop-opacity=".75"/></linearGradient>
+<linearGradient id="trace"><stop stop-color="#6366F1" stop-opacity="0"/><stop offset=".3" stop-color="#7DD3FC"/><stop offset=".65" stop-color="#A78BFA"/><stop offset="1" stop-color="#6366F1" stop-opacity="0"/></linearGradient>
+<pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#7DD3FC" stroke-opacity=".055"/><circle cx="0" cy="0" r="1" fill="#A78BFA" opacity=".16"/></pattern>
+<filter id="glow" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="3"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
 <style>
 .title{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700}
 .mono{font-family:'JetBrains Mono',Consolas,monospace}
-.body{font-family:Inter,Arial,sans-serif}
 .typing{font-family:'Fira Code',Consolas,monospace}
-.pulse{animation:pulse 3.6s ease-in-out infinite}
-.dash{stroke-dasharray:8 22;animation:dash 12s linear infinite}
-.scan{animation:scan 8s ease-in-out infinite}
-.cursor{animation:pulse 1.8s ease-in-out infinite}
+.pulse{animation:pulse 4s ease-in-out infinite}
+.signal{stroke-dasharray:6 22;animation:signal 15s linear infinite}
+.orbit{transform-origin:center;transform-box:fill-box;animation:rotate 38s linear infinite}
+.reverse{transform-origin:center;transform-box:fill-box;animation:rotate 28s linear infinite reverse}
+.float{animation:float 7s ease-in-out infinite}
+.flicker{animation:pulse 7s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
-@keyframes dash{to{stroke-dashoffset:-300}}
-@keyframes scan{0%,100%{transform:translateY(-120px);opacity:0}50%{transform:translateY(340px);opacity:.18}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}.scan{display:none}}
-</style></defs><path d="M4 24H250l22-12h157l20 12h222l20 12h157l22-12h246" fill="none" stroke="#64748b" stroke-opacity=".6"/><path class="dash" d="M4 24H250l22-12h157l20 12h222l20 12h157l22-12h246" fill="none" stroke="url(#signal)" stroke-width="2.6"/><circle cx="272" cy="12" r="4" fill="#7DD3FC" class="pulse"/><circle cx="272" cy="12" r="8" fill="none" stroke="#7DD3FC" opacity=".35"/><circle cx="560" cy="24" r="4" fill="#C4B5FD" class="pulse"/><circle cx="560" cy="24" r="8" fill="none" stroke="#C4B5FD" opacity=".35"/><circle cx="848" cy="36" r="4" fill="#F97316" class="pulse"/><circle cx="848" cy="36" r="8" fill="none" stroke="#F97316" opacity=".35"/></svg>
+@keyframes signal{to{stroke-dashoffset:-280}}
+@keyframes rotate{to{transform:rotate(360deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></defs><path d="M5 25H245l28-15h145l25 15h234l25 15h145l28-15h240" fill="none" stroke="#5B4B87" stroke-width="1.2"/><path d="M5 25H245l28-15h145l25 15h234l25 15h145l28-15h240" class="signal" fill="none" stroke="url(#trace)" stroke-width="2.4"/><g transform="translate(560 25)"><path d="M0 -12 12 0 0 12 -12 0Z" fill="#04040E" stroke="#A78BFA" stroke-width="1.6"/><circle r="3.5" fill="#7DD3FC" class="pulse"/></g><circle cx="273" cy="10" r="3.8" fill="#A78BFA" class="pulse" filter="url(#glow)"/><circle cx="847" cy="40" r="3.8" fill="#A78BFA" class="pulse" filter="url(#glow)"/></svg>
