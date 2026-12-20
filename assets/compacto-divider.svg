@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="50" viewBox="0 0 1120 50" role="img" aria-labelledby="title"><title id="title">Separador animado</title><defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="28" viewBox="0 0 1120 28" role="img" aria-labelledby="title"><title id="title">Separador animado</title><defs>
 <radialGradient id="bg" cx="67%" cy="43%" r="78%"><stop stop-color="#20154B"/><stop offset=".58" stop-color="#10132A"/><stop offset="1" stop-color="#04040E"/></radialGradient>
 <radialGradient id="aura"><stop stop-color="#8B5CF6" stop-opacity=".28"/><stop offset=".5" stop-color="#6366F1" stop-opacity=".12"/><stop offset="1" stop-color="#04040E" stop-opacity="0"/></radialGradient>
 <linearGradient id="edge"><stop stop-color="#7DD3FC" stop-opacity=".75"/><stop offset=".5" stop-color="#A78BFA" stop-opacity=".35"/><stop offset="1" stop-color="#5B21B6" stop-opacity=".75"/></linearGradient>
@@ -19,4 +19,4 @@
 @keyframes rotate{to{transform:rotate(360deg)}}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-</style></defs><path d="M5 25H245l28-15h145l25 15h234l25 15h145l28-15h240" fill="none" stroke="#5B4B87" stroke-width="1.2"/><path d="M5 25H245l28-15h145l25 15h234l25 15h145l28-15h240" class="signal" fill="none" stroke="url(#trace)" stroke-width="2.4"/><g transform="translate(560 25)"><path d="M0 -12 12 0 0 12 -12 0Z" fill="#04040E" stroke="#A78BFA" stroke-width="1.6"/><circle r="3.5" fill="#7DD3FC" class="pulse"/></g><circle cx="273" cy="10" r="3.8" fill="#A78BFA" class="pulse" filter="url(#glow)"/><circle cx="847" cy="40" r="3.8" fill="#A78BFA" class="pulse" filter="url(#glow)"/></svg>
+</style></defs><path d="M5 14H245l28-8h145l25 8h234l25 8h145l28-8h240" fill="none" stroke="#5B4B87" stroke-width="1.2"/><path d="M5 14H245l28-8h145l25 8h234l25 8h145l28-8h240" class="signal" fill="none" stroke="url(#trace)" stroke-width="2.4"/><g transform="translate(560 14)"><path d="M0 -8 8 0 0 8 -8 0Z" fill="#04040E" stroke="#A78BFA" stroke-width="1.6"/><circle r="2.5" fill="#7DD3FC" class="pulse"/></g><circle cx="273" cy="6" r="3" fill="#A78BFA" class="pulse" filter="url(#glow)"/><circle cx="847" cy="22" r="3" fill="#A78BFA" class="pulse" filter="url(#glow)"/></svg>
