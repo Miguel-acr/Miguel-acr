@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="238" height="54" viewBox="0 0 238 54" role="img" aria-labelledby="title"><title id="title">Repositorios</title><defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="238" height="54" viewBox="0 0 238 54" role="img" aria-labelledby="title"><title id="title">SecureVault</title><defs>
 <radialGradient id="bg" cx="67%" cy="43%" r="78%"><stop stop-color="#20154B"/><stop offset=".58" stop-color="#10132A"/><stop offset="1" stop-color="#04040E"/></radialGradient>
 <radialGradient id="aura"><stop stop-color="#8B5CF6" stop-opacity=".28"/><stop offset=".5" stop-color="#6366F1" stop-opacity=".12"/><stop offset="1" stop-color="#04040E" stop-opacity="0"/></radialGradient>
+<linearGradient id="title-ink" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCD4FF"/></linearGradient>
 <linearGradient id="edge"><stop stop-color="#7DD3FC" stop-opacity=".75"/><stop offset=".5" stop-color="#A78BFA" stop-opacity=".35"/><stop offset="1" stop-color="#5B21B6" stop-opacity=".75"/></linearGradient>
 <linearGradient id="trace"><stop stop-color="#6366F1" stop-opacity="0"/><stop offset=".3" stop-color="#7DD3FC"/><stop offset=".65" stop-color="#A78BFA"/><stop offset="1" stop-color="#6366F1" stop-opacity="0"/></linearGradient>
 <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#7DD3FC" stroke-opacity=".055"/><circle cx="0" cy="0" r="1" fill="#A78BFA" opacity=".16"/></pattern>
@@ -14,9 +15,15 @@
 .reverse{transform-origin:center;transform-box:fill-box;animation:rotate 28s linear infinite reverse}
 .float{animation:float 7s ease-in-out infinite}
 .flicker{animation:pulse 7s ease-in-out infinite}
+.border-trace{stroke-dasharray:35 965;animation:borderTrace 13s linear infinite}
+.halo{transform-origin:center;transform-box:fill-box;animation:halo 7s ease-in-out infinite}
+.drift{animation:drift 13s ease-in-out infinite}
+@keyframes borderTrace{to{stroke-dashoffset:-1000}}
+@keyframes halo{0%,100%{opacity:.18;transform:scale(.88)}50%{opacity:.58;transform:scale(1.12)}}
+@keyframes drift{0%,100%{transform:translateX(-15px);opacity:.13}50%{transform:translateX(20px);opacity:.27}}
 @keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
 @keyframes signal{to{stroke-dashoffset:-280}}
 @keyframes rotate{to{transform:rotate(360deg)}}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-</style></defs><rect x="1" y="1" width="236" height="52" rx="25" fill="url(#bg)" stroke="url(#edge)" stroke-width="1.4"/><rect x="2" y="2" width="234" height="50" rx="24" fill="url(#grid)"/><path d="M16 17h13l4 5h13v20H16Z" fill="none" stroke="#7DD3FC" stroke-width="2.2" stroke-linejoin="round"/><text x="56" y="35" font-size="23" fill="#F8FAFC" class="title" >Repositorios</text><path d="m211 20 7 7-7 7" fill="none" stroke="#A78BFA" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</style></defs><rect x="1" y="1" width="236" height="52" rx="13" fill="url(#bg)" stroke="#A78BFA" stroke-opacity=".68"/><rect x="8" y="8" width="40" height="38" rx="9" fill="#04040E" opacity=".75"/><g stroke="#A78BFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M28 12 42 18v11c0 8-8 13-14 16-6-3-14-8-14-16V18Z"/><path d="m22 28 4 5 9-11"/></g><text x="58" y="34" font-size="22" fill="#F8FAFC" class="title" >SecureVault</text><path d="m215 21 6 6-6 6" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
