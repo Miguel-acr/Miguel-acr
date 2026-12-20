@@ -119,16 +119,16 @@ def typing(w=1120):
     return b,css
 
 def main():
-    save("hero.svg",1120,350,"Miguel-acr, entre sombras y código",hero(),("title","mono"))
-    save("hero-mobile.svg",720,350,"Miguel-acr, entre sombras y código",hero(720),("title","mono"))
-    save("divider.svg",1120,50,"Separador animado",divider())
+    save("sombras-hero.svg",1120,350,"Miguel-acr, entre sombras y código",hero(),("title","mono"))
+    save("sombras-hero-mobile.svg",720,350,"Miguel-acr, entre sombras y código",hero(720),("title","mono"))
+    save("sombras-divider.svg",1120,50,"Separador animado",divider())
     save("portal.svg",1120,392,"Portal de sombras con runas y partículas animadas",portal())
     b,css=typing()
-    save("typing.svg",1120,74,"Entre sombras y código",b,("typing",),css)
+    save("sombras-typing.svg",1120,74,"Entre sombras y código",b,("typing",),css)
     b,css=typing(720)
-    save("typing-mobile.svg",720,74,"Entre sombras y código",b,("typing",),css)
+    save("sombras-typing-mobile.svg",720,74,"Entre sombras y código",b,("typing",),css)
     footer=panel(1120,100)+f'<path d="M28 50H390l32-16H480M1092 50H730l-32-16H640" fill="none" stroke="url(#trace)" stroke-width="2" class="signal"/>'+text(560,61,"Miguel-acr",34,WHITE,"title",'text-anchor="middle"')
-    save("footer.svg",1120,100,"Firma visual de Miguel-acr",footer,("title",))
+    save("sombras-footer.svg",1120,100,"Firma visual de Miguel-acr",footer,("title",))
 
 if __name__=="__main__":
     main()
