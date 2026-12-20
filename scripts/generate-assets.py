@@ -13,13 +13,9 @@ def font(family, filename, weight=400):
 
 FONTS = {
     "title": font("Space Grotesk", "space-grotesk-700.woff2", 700),
-    "mono": font("JetBrains Mono", "jetbrains-mono-400.woff2"),
-    "typing": font("Fira Code", "fira-code-400.woff2"),
 }
 CSS = """
 .title{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700}
-.mono{font-family:'JetBrains Mono',Consolas,monospace}
-.typing{font-family:'Fira Code',Consolas,monospace}
 .pulse{animation:pulse 4s ease-in-out infinite}
 .signal{stroke-dasharray:6 22;animation:signal 15s linear infinite}
 .orbit{transform-origin:center;transform-box:fill-box;animation:rotate 38s linear infinite}
@@ -63,18 +59,35 @@ def crest(x,y,scale=1):
     <circle cx="0" cy="-83" r="4" fill="{ICE}" class="pulse"/>
     </g>'''
 
-def hero(w=1120,h=350):
+def embedded_image(filename, x, y, width, height):
+    data=b64encode((ASSETS/filename).read_bytes()).decode()
+    return f'<image x="{x}" y="{y}" width="{width}" height="{height}" href="data:image/webp;base64,{data}" preserveAspectRatio="xMidYMid slice"/>'
+
+def hero(w=1120,h=360):
     mobile=w<900
+    art_width=260 if mobile else 380
+    x=art_width+22 if mobile else art_width+34
+    title_size=57 if mobile else 84
+    intro_size=25 if mobile else 30
     b=panel(w,h)
-    cx=w-168 if not mobile else w-110
-    b+=f'<ellipse cx="{cx}" cy="{h/2}" rx="{w*.29}" ry="150" fill="url(#aura)"/>'
-    route=f"M32 {h-55}H{w*.24:.0f}l24-24h{w*.23:.0f}l24 24H{w-31}"
-    b+=f'<path d="{route}" fill="none" stroke="{VIOLET}" stroke-opacity=".28" stroke-width="1.5"/><path class="signal" d="{route}" stroke="url(#trace)" stroke-width="2.6" fill="none" filter="url(#glow)"/>'
-    b+=f'<path d="M29 72V30h72 M{w-29} 72V30h-72 M29 {h-67}v37h72 M{w-29} {h-67}v37h-72" stroke="{ICE}" stroke-opacity=".28" fill="none"/>'
-    b+=text(48,65,"~/sombras",21,ICE)
-    b+=text(45,153,"Miguel-acr",83 if not mobile else 65,WHITE,"title")
-    b+=text(48,207,"Bienvenido a mi espacio",30 if not mobile else 25,VIOLET,"title")
-    b+=crest(cx,150,.85 if not mobile else .47)
+    b+=f'<clipPath id="hero-clip"><rect x="2" y="2" width="{w-4}" height="{h-4}" rx="24"/></clipPath><linearGradient id="art-fade" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#101126" stop-opacity="0"/><stop offset="1" stop-color="#101126"/></linearGradient>'
+    b+='<g clip-path="url(#hero-clip)">'+embedded_image("sombras-avatar.webp",2,2,art_width,h-4)
+    b+=f'<rect x="{art_width-76}" y="2" width="78" height="{h-4}" fill="url(#art-fade)"/>'
+    b+=f'<path d="M{art_width+10} 24H{w-28}V{h-24}H{art_width+10}" fill="none" stroke="{VIOLET}" stroke-opacity=".16"/>'
+    if not mobile:
+        b+=crest(w-145,177,1.05)
+        b+=f'<path d="M{w-280} 42l32 28h78l36 30h106M{w-280} 318l32-28h78l36-30h106" fill="none" stroke="{VIOLET}" opacity=".30" stroke-width="1.5"/>'
+    else:
+        b+=crest(w-60,62,.36)
+    b+=f'<path d="M{x} 258H{w-45}" stroke="{VIOLET}" stroke-opacity=".3"/><path class="signal" d="M{x} 258H{w-45}" fill="none" stroke="url(#trace)" stroke-width="2.5" filter="url(#glow)"/>'
+    b+=text(x,136 if mobile else 143,"Miguel-acr",title_size,WHITE,"title")
+    b+=text(x+2,184 if mobile else 194,"Bienvenido",intro_size,VIOLET,"title")
+    b+=f'<path d="M{x+2} 215h46" stroke="{ICE}" stroke-width="2.5" stroke-linecap="round" class="pulse"/>'
+    for i in range(9):
+        px=x+((i*109)%max(1,w-x-45));py=34+(i*67)%290
+        if 95<py<220 and px<x+350:continue
+        b+=f'<circle cx="{px}" cy="{py}" r="{1.1+i%2}" fill="{ICE if i%3==0 else VIOLET}" class="flicker" style="animation-delay:-{i*.6}s"/>'
+    b+='</g>'
     return b
 
 def divider():
@@ -85,50 +98,29 @@ def divider():
         b+=f'<circle cx="{x}" cy="{y}" r="3.8" fill="{VIOLET}" class="pulse" filter="url(#glow)"/>'
     return b
 
-def portal():
-    w,h=1120,392
-    b=panel(w,h)+f'<ellipse cx="560" cy="186" rx="400" ry="185" fill="url(#aura)"/>'
-    # Perspective ground plane with illuminated vanishing point.
-    b+='<g fill="none" stroke="#8B5CF6" stroke-opacity=".14">'
-    for x in range(-1200,2400,180):
-        b+=f'<path d="M560 220L{x} 390"/>'
-    for y in (225,232,243,260,284,318,360):
-        b+=f'<path d="M12 {y}H1108"/>'
-    b+='</g>'
-    b+=f'<ellipse cx="560" cy="300" rx="195" ry="35" fill="#6D28D9" opacity=".21" filter="url(#soft)"/><ellipse cx="560" cy="305" rx="195" ry="35" stroke="{VIOLET}" stroke-opacity=".38" fill="none"/><ellipse cx="560" cy="305" rx="150" ry="24" stroke="{ICE}" stroke-opacity=".24" fill="none"/>'
-    # Layered eclipse and ornamental rotating arcs.
-    b+='<g transform="translate(560 178)">'
-    b+=f'<circle r="133" fill="none" stroke="#6D28D9" stroke-width="17" opacity=".23" filter="url(#soft)"/><circle r="130" fill="none" stroke="{VIOLET}" stroke-width="2" opacity=".55"/><circle r="109" fill="#060611" stroke="#7C3AED" stroke-width="3" filter="url(#glow)"/>'
-    b+=f'<circle class="orbit" r="143" stroke="{ICE}" stroke-opacity=".7" stroke-width="1.7" stroke-dasharray="2 8 35 14" fill="none"/><circle class="reverse" r="118" stroke="{VIOLET}" stroke-width="2.5" stroke-dasharray="55 50 12 20" fill="none" filter="url(#glow)"/>'
-    b+=f'<g class="float"><path d="M0 -73 47 0 0 73 -47 0Z" fill="#141128" stroke="{VIOLET}" stroke-width="1.6"/><path d="M0 -73V73M-47 0H47M0 -42 28 0 0 42 -28 0Z" stroke="{ICE}" stroke-width="1.7" stroke-opacity=".65" fill="none"/><path d="M0 -20 13 0 0 20 -13 0Z" fill="{ICE}" class="pulse" filter="url(#glow)"/></g></g>'
-    # Sparse particles and symmetrical technical framing.
-    for i in range(30):
-        x=70+((i*137)%980);y=33+((i*83)%305)
-        if 410<x<710 and 45<y<310:continue
-        c=ICE if i%3==0 else VIOLET
-        b+=f'<circle cx="{x}" cy="{y}" r="{1.2+i%3*.7}" fill="{c}" opacity=".7" class="flicker" style="animation-delay:-{i%7}s"/>'
-    for x,mirror in [(55,1),(1065,-1)]:
-        b+=f'<g transform="translate({x} 80) scale({mirror} 1)" fill="none" stroke="{ICE}" stroke-opacity=".24"><path d="M0 0h100l26 26h66M0 230h100l26-26h66"/><path d="M0 17h65l25 25h78 M0 213h65l25-25h78" stroke="{VIOLET}" stroke-opacity=".35"/><circle cx="192" cy="26" r="4" fill="{VIOLET}"/><circle cx="192" cy="204" r="4" fill="{ICE}"/></g>'
+def scene():
+    w,h=1120,430
+    b=panel(w,h)
+    b+=f'<clipPath id="scene-clip"><rect x="2" y="2" width="{w-4}" height="{h-4}" rx="24"/></clipPath><linearGradient id="vignette" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#04040E" stop-opacity=".26"/><stop offset=".32" stop-color="#04040E" stop-opacity="0"/><stop offset=".74" stop-color="#04040E" stop-opacity="0"/><stop offset="1" stop-color="#04040E" stop-opacity=".45"/></linearGradient>'
+    b+='<g clip-path="url(#scene-clip)">'+embedded_image("ejercito-sombras.webp",2,2,w-4,h-4)
+    b+=f'<rect x="2" y="2" width="{w-4}" height="{h-4}" fill="url(#vignette)"/>'
+    for i in range(38):
+        x=32+(i*137)%1056;y=30+(i*71)%360
+        color=ICE if i%4==0 else VIOLET
+        b+=f'<g class="ember" style="animation-delay:-{i*.19:.2f}s"><circle cx="{x}" cy="{y}" r="{1.1+(i%3)*.65}" fill="{color}" opacity=".72" filter="url(#glow)"/></g>'
+    for x,mirror in ((25,1),(1095,-1)):
+        b+=f'<g transform="translate({x} 26) scale({mirror} 1)" fill="none" stroke="{ICE}" stroke-opacity=".66"><path d="M0 62V0h90M0 18h120"/><path d="M0 351v26h90"/><circle cx="90" cy="0" r="3" fill="{VIOLET}" class="pulse"/></g>'
+    b+=f'<path d="M34 408H295l26-11h478l26 11h261" stroke="{VIOLET}" stroke-opacity=".38" fill="none"/><path class="signal" d="M34 408H295l26-11h478l26 11h261" stroke="url(#trace)" stroke-width="2.5" fill="none"/>'
+    b+='</g><rect x="1.5" y="1.5" width="1117" height="427" rx="24" fill="none" stroke="url(#edge)" stroke-width="1.5"/>'
     return b
 
-def typing(w=1120):
-    phrase="Entre sombras y código."
-    b=panel(w,74)+text(27,48,">",28,VIOLET,"typing")
-    b+=f'<clipPath id="letters"><rect class="reveal" x="65" width="{w-95}" height="74"/></clipPath><g clip-path="url(#letters)">{text(65,48,phrase,29,ICE,"typing")}</g><rect class="cursor" x="65" y="25" width="13" height="29" fill="{VIOLET}"/>'
-    css=""".reveal{animation:typing 7s steps(23,end) infinite}.cursor{animation:caret 7s steps(23,end) infinite}@keyframes typing{0%{width:0}45%,100%{width:400px}}@keyframes caret{0%{transform:translateX(0)}45%,100%{transform:translateX(400px)}}@media(prefers-reduced-motion:reduce){.cursor{display:none}}"""
-    return b,css
-
 def main():
-    save("sombras-hero.svg",1120,350,"Miguel-acr, entre sombras y código",hero(),("title","mono"))
-    save("sombras-hero-mobile.svg",720,350,"Miguel-acr, entre sombras y código",hero(720),("title","mono"))
-    save("sombras-divider.svg",1120,50,"Separador animado",divider())
-    save("portal.svg",1120,392,"Portal de sombras con runas y partículas animadas",portal())
-    b,css=typing()
-    save("sombras-typing.svg",1120,74,"Entre sombras y código",b,("typing",),css)
-    b,css=typing(720)
-    save("sombras-typing-mobile.svg",720,74,"Entre sombras y código",b,("typing",),css)
-    footer=panel(1120,100)+f'<path d="M28 50H390l32-16H480M1092 50H730l-32-16H640" fill="none" stroke="url(#trace)" stroke-width="2" class="signal"/>'+text(560,61,"Miguel-acr",34,WHITE,"title",'text-anchor="middle"')
-    save("sombras-footer.svg",1120,100,"Firma visual de Miguel-acr",footer,("title",))
+    save("monarca-hero.svg",1120,360,"Miguel-acr",hero(),("title",))
+    save("monarca-hero-mobile.svg",720,360,"Miguel-acr",hero(720),("title",))
+    save("monarca-divider.svg",1120,50,"Separador animado",divider())
+    save("monarca-escena.svg",1120,430,"Sung Jinwoo y su ejército de sombras",scene(),(),".ember{animation:embers 7s ease-in-out infinite}@keyframes embers{0%,100%{opacity:.3;transform:translateY(8px)}50%{opacity:1;transform:translateY(-14px)}}")
+    footer=panel(1120,90)+f'<path d="M28 45H400l32-15h54M1092 45H720l-32-15h-54" fill="none" stroke="url(#trace)" stroke-width="2" class="signal"/>'+text(560,55,"Miguel-acr",30,WHITE,"title",'text-anchor="middle"')
+    save("monarca-footer.svg",1120,90,"Firma visual de Miguel-acr",footer,("title",))
 
 if __name__=="__main__":
     main()

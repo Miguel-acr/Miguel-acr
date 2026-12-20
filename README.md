@@ -1,32 +1,29 @@
 <p align="center">
-  <picture><source media="(max-width: 600px)" srcset="assets/sombras-avatar-mobile.webp" /><img src="assets/sombras-avatar.webp" width="24%" alt="Ilustración de Sung Jinwoo, de Solo Leveling" /></picture>
-  <picture><source media="(max-width: 600px)" srcset="assets/sombras-hero-mobile.svg" /><img src="assets/sombras-hero.svg" width="72%" alt="Miguel-acr · Entre sombras y código" /></picture>
+  <picture>
+    <source media="(max-width: 600px)" srcset="assets/monarca-hero-mobile.svg" />
+    <img src="assets/monarca-hero.svg" width="100%" alt="Miguel-acr · Ilustración de Sung Jinwoo" />
+  </picture>
 </p>
 
-<p align="center">
-  <picture><source media="(max-width: 600px)" srcset="assets/sombras-typing-mobile.svg" /><img src="assets/sombras-typing.svg" width="100%" alt="Entre sombras y código" /></picture>
-</p>
-
-<img src="assets/sombras-divider.svg" width="100%" alt="" />
+<img src="assets/monarca-divider.svg" width="100%" alt="" />
 
 <p align="center">
-  <img src="assets/portal.svg" width="100%" alt="Portal de sombras con runas, circuitos y partículas animadas" />
+  <img src="assets/monarca-escena.svg" width="100%" alt="Sung Jinwoo y su ejército de sombras, con partículas animadas" />
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/cat.png" />
-    <img src="assets/cat.gif" width="105" alt="Gato animado en pixel art" />
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/monarca-gato.png" />
+    <img src="assets/monarca-gato.gif" width="100" alt="Gato animado en pixel art" />
+  </picture>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/monarca-teclado.png" />
+    <img src="assets/monarca-teclado.gif" width="130" alt="Teclado animado en pixel art" />
   </picture>
 </p>
 
-<img src="assets/sombras-divider.svg" width="100%" alt="" />
+<img src="assets/monarca-divider.svg" width="100%" alt="" />
 
 <p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/keyboard.png" />
-    <img src="assets/keyboard.gif" width="115" alt="Teclado animado en pixel art" />
-  </picture>
-  <br />
-  <img src="assets/sombras-footer.svg" width="100%" alt="Firma de Miguel-acr" />
+  <img src="assets/monarca-footer.svg" width="100%" alt="Firma de Miguel-acr" />
 </p>
