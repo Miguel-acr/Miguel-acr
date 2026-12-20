@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="32" viewBox="0 0 960 32" aria-hidden="true">
+  <defs><linearGradient id="fade"><stop stop-color="#b4ada1" stop-opacity="0"/><stop offset=".5" stop-color="#b4ada1" stop-opacity=".85"/><stop offset="1" stop-color="#b4ada1" stop-opacity="0"/></linearGradient></defs>
+  <style>.pulse{animation:pulse 5s ease-in-out infinite}.flow{stroke-dasharray:20 28;animation:flow 15s linear infinite}@keyframes flow{to{stroke-dashoffset:-480}}@keyframes pulse{0%,100%{opacity:.2}50%{opacity:.7}}@media(prefers-reduced-motion:reduce){.pulse,.flow{animation:none}}</style>
+  <path d="M24 16H365L392 8H568L595 16H936" stroke="#a8a29a" stroke-opacity=".17" stroke-width="1" fill="none"/>
+  <path class="flow" d="M24 16H365L392 8H568L595 16H936" stroke="url(#fade)" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+  <circle class="pulse" cx="392" cy="8" r="2.2" fill="#c9c2b7" opacity=".4"/><circle class="pulse" cx="568" cy="8" r="2.2" fill="#c9c2b7" opacity=".4" style="animation-delay:-2s"/>
+</svg>
